@@ -1,23 +1,19 @@
+import pytest
 from analysis import *
 
-
-def test_enumeration():
-    d = simulate()
-    o = enumerate_options(d)
-    assert o.projects.nunique() == 256
-    assert select(o, 0, 0).projects == "Hold"
-    assert select(o, 15, 9, 1).projects == "Hold"
+x = pd.read_csv("data.csv")
+r = pd.read_csv("results.csv")
 
 
-def test_constraints():
-    o = enumerate_options(simulate())
-    for n in range(5, 12):
-        vals = [select(o, b, n) for b in range(6, 22)]
-        assert all(x.staff <= n and x.cost <= i + 6 for i, x in enumerate(vals))
-        assert np.all(np.diff([x.score for x in vals]) >= 0)
+def test_0():
+    assert r.total.tolist() == [37, 55, 50]
 
 
-def test_small_example():
-    o = enumerate_options(simulate().iloc[:2])
-    assert select(o, 4, 3).projects == "Atlas"
-    assert select(o, 2, 2).projects == "Birch"
+def test_1():
+    assert r.Q4.sum() == 42 and r.total.sum() == 142
+
+
+def test_2():
+    x.date = pd.to_datetime(x.date)
+    with pytest.raises(ValueError):
+        counts(pd.concat([x, x]))

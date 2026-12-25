@@ -1,26 +1,28 @@
 # Pharmaceutical R&D strategy
 
-**Should a research team request more budget or more staff?**
+**How concentrated were novel drug approvals in the final quarter?**
 
-With **$14M and eight staff**, Birch, Dune, Elm and Harbor maximize expected net value at **$22.95M**. An extra $1M alone or a ninth staff member alone changes nothing. Combining $16M with nine staff adds Fern and raises modeled net value to $26.55M.
+Across **142 CDER approvals**, 42 occurred in Q4. The Q4 share ranged from 27% to 32%. Q4 had the largest count in each year, with a margin of only one approval in 2022 and 2023.
 
-![Should a research team request more budget or more staff? Synthetic demonstration.](figure.png)
+![How concentrated were novel drug approvals in the final quarter?](figure.png)
 
-**Interactive view** · Download [dashboard.html](dashboard.html) and open it locally. It contains the simulated results and works offline. Regenerating the CSV does not update this snapshot.
+[Notebook](walkthrough.ipynb) · [Analysis](analysis.py) · [Tests](test_analysis.py) · [Input](data.csv) · [Results](results.csv) · [Offline dashboard](dashboard.html)
 
-## Approach
+## Study Data
 
-Enumerate all 256 subsets of eight programs, including the option to hold. Subtract full costs from probability-weighted gross values. Exclude infeasible choices and break score ties by lower cost, fewer staff and project name.
+FDA CDER novel drug tables for [2022](https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2022), [2023](https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2023), [2024](https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2024). Fields include list year, entry number, product and approval date in ISO format.
 
-[Executed notebook](walkthrough.ipynb) · [Analysis code](analysis.py) · [Tests](test_analysis.py) · [Input](data.csv) · [Output](results.csv)
+## Method
 
-## Data and assumptions
+Verify unique list entries and year consistency. Group approval dates by calendar quarter, then calculate the Q4 share for each year. Use quarterly counts as historical context when planning competitive intelligence reviews.
 
-Fictional fixed inputs. Each project has cost and gross success value in millions of dollars, whole staff slots and a success probability. Results list program combinations, total cost, staff, expected gross value and net value.
+## Interpretation
 
-## Reproduce the example
+These lists lack a submission denominator, development costs and time at risk. Three years cannot establish durable seasonality, productivity or approval probabilities.
 
-Use Python 3.12 in a virtual environment. Run these commands from the repository root. The script regenerates the example from its source and overwrites the two CSV files and chart.
+## Reproduce the analysis
+
+Use Python 3.12 in a virtual environment from the repository root. The included data are sufficient to regenerate results.csv and figure.png.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -28,12 +30,8 @@ python analysis.py
 python -m pytest -q test_analysis.py
 ```
 
-The notebook uses the same functions. Open it with a Jupyter client using that environment. Small numerical differences can occur across platforms.
-
-## Interpretation limits
-
-This is a one-period model with fictional values. It ignores project dependencies, shared risks and timing. The downside slider reduces all gross values uniformly. These results cannot be used to value an actual pipeline.
+Download dashboard.html and open locally to filter the included snapshot. The executed notebook uses the same analysis. Small numerical differences can occur across platforms.
 
 ---
 
-[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · AI-assisted portfolio example using synthetic data. No employer, patient or proprietary records.
+[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · AI-assisted portfolio analysis of published material.
