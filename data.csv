@@ -1,0 +1,9 @@
+project,cost,staff,value,probability
+Atlas,4,3,22,0.48
+Birch,2,2,11,0.56
+Cedar,6,4,40,0.33
+Dune,3,1,19,0.39
+Elm,5,3,34,0.37
+Fern,2,1,8,0.7
+Grove,7,5,50,0.31
+Harbor,4,2,27,0.4
